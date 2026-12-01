@@ -4,10 +4,13 @@
 Summary: X.Org X11 libfontenc runtime library
 Name: libfontenc
 Version: 1.1.3
-Release: 17%{?dist}
+Release: 17%{?dist}.1
 License: MIT
 URL: http://www.x.org
 Source0: ftp://ftp.x.org/pub/individual/lib/%{name}-%{version}.tar.bz2
+
+# CVE-2026-109908: libfontenc File Parsing Validation Failure
+Patch0:  CVE-2026-109908.patch
 
 BuildRequires: pkgconfig make
 BuildRequires: xorg-x11-util-macros
@@ -26,7 +29,7 @@ Requires: %{name} = %{version}-%{release}
 X.Org X11 libfontenc development package
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS -Os"
@@ -53,6 +56,10 @@ find $RPM_BUILD_ROOT -type f -name '*.la' | xargs rm -f -- || :
 %{_libdir}/pkgconfig/fontenc.pc
 
 %changelog
+* Mon Nov 30 2026 Michel Dänzer <mdaenzer@redhat.com> - 1.1.3-17.1
+- CVE fix for: CVE-2026-109908
+  Resolves: RHEL-305378
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.1.3-17
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
